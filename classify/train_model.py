@@ -11,10 +11,13 @@ from pytorch_lightning.loggers import CSVLogger, CometLogger, TensorBoardLogger,
 from md_classifier import algorithms
 from md_classifier import datasets
 
+## SIN-classifier repo root (this file is classify/train_model.py)
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
 
 def main(
-        config:str='./classify/config_classify.yaml',
-        project:str='SINClassifierV2',
+        config:str=os.path.join(REPO_ROOT, 'classify', 'config_classify.yaml'),
+        project:str='SINClassifierV3',
         gpus:str='0', 
         logger_type:str='csv',
         evaluate:str=None,
@@ -64,7 +67,8 @@ def main(
     conf.predict_root = predict_root
     conf.start_time = datetime.now()
     results_folder = 'results_dev' if dev else 'results'
-    conf.save_dir  = './{}/{}/{}_{}'.format(results_folder, project, conf.algorithm, conf.conf_id)
+    conf.save_dir = os.path.join(REPO_ROOT, results_folder, project,
+                                 '{}_{}'.format(conf.algorithm, conf.conf_id))
     
     # Set a global seed for reproducibility
     pl.seed_everything(seed)
