@@ -8,8 +8,8 @@ import pytorch_lightning as pl
 from pytorch_lightning.callbacks import ModelCheckpoint
 from pytorch_lightning.callbacks import LearningRateMonitor
 from pytorch_lightning.loggers import CSVLogger, CometLogger, TensorBoardLogger, WandbLogger
-from PW_FT_classification.src import algorithms
-from PW_FT_classification.src import datasets
+from md_classifier import algorithms
+from md_classifier import datasets
 
 
 def main(

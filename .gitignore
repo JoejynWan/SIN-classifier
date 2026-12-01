@@ -7,6 +7,7 @@ models/*
 log/*
 weights/*
 bbnc_queue/
+Claude outputs/
 
 ## Ignore depreciated folder which contains old code/data
 depreciated/
